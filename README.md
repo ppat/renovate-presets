@@ -27,16 +27,34 @@ presets can emit, or Renovate's own pull requests fail lint and dependency updat
 
 ## Major updates are marked breaking
 
-`default.json` puts `!` in the header of every **major** update — `feat(scope)!:`, or `feat!:` in a repo
-that sets no scope. Conventional Commits readers and release-please both key on that marker, so a major
+`default.json` puts `!` in the header of a **major** update — `feat(scope)!:`, or `feat!:` in a repo that
+sets no scope. Conventional Commits readers and release-please both key on that marker, so a major
 dependency bump cuts a **breaking** release rather than a quiet one.
 
-This is deliberately conservative: a shared preset cannot know whether a given dependency reaches your
-consumers, and marking too many majors breaking is loud and reversible, whereas missing one ships a
-breaking change as a patch.
+The marker is left off when the header says the change reaches no consumer:
 
-**If a major genuinely cannot affect your consumers** — an internal linter, a test fixture, a pin used only
-by your own CI — override the prefix locally for those paths and re-add `!` only where it belongs:
+| Final header | Major renders as |
+| --- | --- |
+| type `chore`, any scope | `chore(scope):` |
+| scope starting `internal-` (`internal-dependencies`, `internal-workflows`), any type | `feat(internal-dependencies):` |
+| anything else | `feat(scope)!:` |
+
+The test runs on the type and scope the update **ends** with, so it holds for values your own rules set
+after these presets, and for a grouped branch it reads the type Renovate combines across the branch. You do
+not need a local rule to take the marker off a `chore` or `internal-*` major.
+
+Two limits worth knowing:
+
+- **A templated scope is tested as its raw text.** Renovate evaluates the prefix before it renders a scope
+  that is itself a template, so `{{#if …}}internal-dependencies{{else}}…{{/if}}` does not count as
+  `internal-*`. Type those cells `chore` and the marker comes off.
+- **Everything else stays marked on purpose.** A shared preset cannot know whether a dependency reaches your
+  consumers, and marking too many majors breaking is loud and reversible, whereas missing one ships a
+  breaking change as a patch.
+
+**If a major genuinely cannot affect your consumers** but its header is neither `chore` nor `internal-*` —
+a test fixture typed `feat`, say — override the prefix locally for those paths and re-add `!` only where it
+belongs:
 
 ```jsonc
 // strip the inherited marker, then put it back for what actually ships
@@ -45,6 +63,9 @@ by your own CI — override the prefix locally for those paths and re-add `!` on
 { "matchUpdateTypes": ["major"], "matchFileNames": ["<paths that ship>"],
   "commitMessagePrefix": "{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}!:" }
 ```
+
+Usually the better fix is to type or scope those cells honestly (`chore`, or an `internal-*` scope), which
+the preset already honours.
 
 Note that setting `commitMessagePrefix` yourself disables Renovate's own lower-casing of the subject line,
 so pair it with `"commitMessageTopic": "{{lowercase depName}}"` if you want the previous casing.
