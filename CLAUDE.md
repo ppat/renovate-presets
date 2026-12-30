@@ -110,6 +110,17 @@ defects hide, so do not filter them out of the checks.
   target version, so N files already collapse to one branch and one pull request with no group configured.
 - **Renovate has no "emit a breaking marker" option.** `!` requires hand-building the header with
   `commitMessagePrefix`; supplying it suppresses Renovate's own semantic-prefix assembly.
+- **Inside `commitMessagePrefix`, a templated scope is still raw text.** With an explicit prefix,
+  `compileCommitMessage` skips the scope's own compile and renders the message in three passes: pass 1
+  inserts the prefix, pass 2 evaluates it (so a helper reading `semanticCommitScope` sees the template
+  string), pass 3 resolves the scope template. `default.json`'s `internal-*` test therefore only sees
+  literal scopes. The type is never templated in any consumer, which is why the `chore` half of the test
+  is the one that holds everywhere.
+- **Renovate's handlebars has no `startsWith` and no `not`.** A prefix test is built from `split`,
+  `lookup` and `equals` inside `{{#unless (or …)}}`, as `default.json` does.
+- **Removing an explicit `commitMessagePrefix` changes subject casing**, not just the prefix:
+  `bump`, `replacement` and `rollback` subjects go from `Update …` to `update …`. That is why the unmarked
+  prefixes on the github-actions and pre-commit rules stay even though the major rule no longer needs them.
 - **`commitBody` is a truthy check**, so `""` is identical to unset. It is not release notes (those are the
   PR body) and not the dependency table (that is `commitBodyTable`, separate, default `false`).
 - **A bare `BREAKING CHANGE` body parses as nothing** — no colon, no note, no major bump. If you mean it,

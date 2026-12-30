@@ -8,9 +8,9 @@
       "automerge": false,
       "commitMessageAction": "update",
       "commitMessageExtra": "({{currentVersion}} -> {{newVersion}})",
-      "commitMessagePrefix": "{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}!:",
+      "commitMessagePrefix": "{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}{{#unless (or (equals semanticCommitType 'chore') (equals (lookup (split semanticCommitScope '-') 0) 'internal'))}}!{{/unless}}:",
       "commitMessageTopic": "{{lowercase depName}}",
-      "description": "defaults for breaking changes",
+      "description": "defaults for breaking changes. '!' marks a major unless the header's final type is chore or its scope's first dash-separated segment is 'internal' (internal-dependencies, internal-workflows): both say the change reaches no consumer, and a '!' would cut a release regardless. The test reads the type and scope the cell ends with, including values set by the consuming repo's own rules, and for a grouped branch the type Renovate combines across it. A scope that is itself a template is tested as its raw text, so a consumer whose templated scope can render internal-* must type those cells chore",
       "matchUpdateTypes": [
         "major"
       ],
