@@ -16,13 +16,15 @@
       "semanticCommits": "disabled"
     },
     {
-      "description": "configure version separation for kubernetes and flux versions. minor releases here can carry breaking changes, so patches are separated from minors as well: that keeps a patch on the current minor stream available as its own pull request instead of only ever being offered the next minor",
+      "description": "configure version separation for kubernetes and flux versions. minor releases here can carry breaking changes, so patches are separated from minors as well: that keeps a patch on the current minor stream available as its own pull request instead of only ever being offered the next minor. alpine/k8s is listed with kubectl in every rule here because its tag is the kubectl version, so its minor is a Kubernetes minor. Both spellings are listed because matchPackageNames tests the image reference as written. registry.k8s.io/kubectl is deliberately absent: that registry publishes no release timestamps, so the 60-day soak would hold it forever, and inside the kubernetes group Renovate drops a pending upgrade from any branch that has a non-pending one, hiding it behind the next alpine/k8s or kind update instead of leaving it on its own branch to unpend",
       "matchPackageNames": [
         "flux2",
         "fluxcd/flux2",
         "kindest/node",
         "kubectl",
         "kubernetes/kubectl",
+        "alpine/k8s",
+        "docker.io/alpine/k8s",
         "kubernetes/kubernetes"
       ],
       "separateMajorMinor": true,
@@ -42,6 +44,8 @@
         "kindest/node",
         "kubectl",
         "kubernetes/kubectl",
+        "alpine/k8s",
+        "docker.io/alpine/k8s",
         "kubernetes/kubernetes"
       ],
       "matchUpdateTypes": [
@@ -67,6 +71,8 @@
         "kindest/node",
         "kubectl",
         "kubernetes/kubectl",
+        "alpine/k8s",
+        "docker.io/alpine/k8s",
         "kubernetes/kubernetes"
       ],
       "matchUpdateTypes": [
@@ -82,6 +88,8 @@
         "kindest/node",
         "kubectl",
         "kubernetes/kubectl",
+        "alpine/k8s",
+        "docker.io/alpine/k8s",
         "kubernetes/kubernetes"
       ]
     },
