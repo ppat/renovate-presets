@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/ppat/renovate-presets/compare/v1.1.0...v1.1.1) (2026-12-30)
+
+
+### 🚀 Enhancements + Bug Fixes
+
+* **renovate-presets:** never mark a chore or internal-* major as breaking ([#189](https://github.com/ppat/renovate-presets/issues/189)) ([50db712](https://github.com/ppat/renovate-presets/commit/50db712842cb671b7888179baeb362451ab4ede2))
+* **renovate-presets:** treat the alpine/k8s image as a kubectl version ([#188](https://github.com/ppat/renovate-presets/issues/188)) ([4ed51aa](https://github.com/ppat/renovate-presets/commit/4ed51aaab847f0370a01ca0cb4a47e7cff6fce24))
+
 ## [1.1.0](https://github.com/ppat/renovate-presets/compare/v1.0.1...v1.1.0) (2026-11-12)
 
 
